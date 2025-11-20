@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .dashboard {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 50px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      width: 100%;
+      max-width: 1000px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #ddd;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      animation: popUp 0.5s ease forwards;
+    }
+
+    .card:nth-child(even) {
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      animation: iconPulse 2s infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes iconPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .card { font-size: 1rem; padding: 20px; }
+      .icon { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1><i class="fas fa-user-cog"></i> Admin Dashboard</h1>
+    <p class="subtitle">Manage your ToolRent community</p>
+
+    <div class="card-container">
+      <!-- Add / View / Delete Lenders -->
+      <a href="Lender_Manage.jsp" class="card">
+        <div class="icon"><i class="fas fa-user-tie"></i></div>
+        ➕👁️‍🗨️🗑️ Add / View / Delete Lenders
+      </a>
+
+      <!-- View Members -->
+      <a href="Member_View.jsp" class="card">
+        <div class="icon"><i class="fas fa-users"></i></div>
+        👥 View Members
+      </a>
+
+      <!-- View Tool Inventory -->
+      <a href="Tool_Inventory.jsp" class="card">
+        <div class="icon"><i class="fas fa-tools"></i></div>
+        🧰 View Tool Inventory
+      </a>
+
+      <!-- Monitor Borrowing Logs -->
+      <a href="Borrowing_Logs.jsp" class="card">
+        <div class="icon"><i class="fas fa-book-open"></i></div>
+        📚 Monitor Borrowing Logs
+      </a>
+    </div>
+
+    <div class="footer">
+      ⚙️ Keep your community lending smoothly!
+    </div>
+  </div>
+</body>
+</html>

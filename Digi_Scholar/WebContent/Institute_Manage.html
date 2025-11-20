@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Institutes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 600px;
+      animation: fadeIn 0.8s ease;
+      overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .tabs {
+      display: flex;
+      background: #f4f4f4;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 14px;
+      background: #ddd;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .tabs button.active {
+      background: #764ba2;
+      color: #fff;
+    }
+
+    .tabs button:hover:not(.active) {
+      background: #cfcfcf;
+    }
+
+    .content {
+      padding: 25px;
+      background: #fff;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #333;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 18px;
+      animation: slideIn 0.4s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-15px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .form-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      font-size: 0.95rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #764ba2;
+      outline: none;
+      box-shadow: 0 0 6px rgba(118, 75, 162, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #185a9d, #43cea2);
+      transform: translateY(-2px);
+    }
+
+    .btn.delete {
+      background: linear-gradient(to right, #ff416c, #ff4b2b);
+    }
+
+    .btn.delete:hover {
+      background: linear-gradient(to right, #ff4b2b, #ff416c);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="tabs">
+      <button id="tabAdd" class="active"><i class="fas fa-plus-circle"></i> Add Institute</button>
+      <button id="tabDelete"><i class="fas fa-trash"></i> Delete Institute</button>
+    </div>
+
+    <!-- Add Institute Section -->
+    <div class="content" id="contentAdd">
+      <h2><i class="fas fa-building"></i> Add Institute</h2>
+      <form action="Institute_Manage" method="post">
+        <div class="form-group">
+          <i class="fas fa-university"></i>
+          <input type="text" name="name" placeholder="Institute Name" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" name="location" placeholder="Location" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-phone"></i>
+          <input type="text" name="contact" placeholder="Contact Number" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit</button>
+      </form>
+    </div>
+
+    <!-- Delete Institute Section -->
+    <div class="content" id="contentDelete" style="display: none;">
+      <h2><i class="fas fa-trash"></i> Delete Institute</h2>
+      <form action="Delete_Institute" method="post">
+        <div class="form-group">
+          <i class="fas fa-university"></i>
+          <input type="text" name="id" placeholder="Institute Code" required />
+        </div>
+        <button type="submit" class="btn delete"><i class="fas fa-trash-alt"></i> Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const tabAdd = document.getElementById('tabAdd');
+    const tabDelete = document.getElementById('tabDelete');
+    const contentAdd = document.getElementById('contentAdd');
+    const contentDelete = document.getElementById('contentDelete');
+
+    tabAdd.addEventListener('click', () => {
+      tabAdd.classList.add('active');
+      tabDelete.classList.remove('active');
+      contentAdd.style.display = 'block';
+      contentDelete.style.display = 'none';
+    });
+
+    tabDelete.addEventListener('click', () => {
+      tabDelete.classList.add('active');
+      tabAdd.classList.remove('active');
+      contentDelete.style.display = 'block';
+      contentAdd.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>

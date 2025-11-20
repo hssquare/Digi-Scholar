@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Member Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin:0; 
+      padding:0; 
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #2c3e50, #4a6491);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: bgShift 15s ease infinite;
+      background-size: 400% 400%;
+      color: #f0f8ff;
+    }
+    
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+      padding: 40px 35px;
+      animation: popIn 0.6s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #3498db, #2c3e50);
+      z-index: 1;
+    }
+    
+    @keyframes popIn {
+      from { opacity:0; transform:scale(0.9); }
+      to   { opacity:1; transform:scale(1);   }
+    }
+    
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #2c3e50;
+      animation: fadeDown 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-10px); }
+      to   { opacity:1; transform:translateY(0);     }
+    }
+    
+    .form-group {
+      position: relative;
+      margin-bottom: 25px;
+      animation: slideIn 0.5s ease both;
+    }
+    
+    @keyframes slideIn {
+      from { opacity:0; transform:translateX(-20px); }
+      to   { opacity:1; transform:translateX(0);     }
+    }
+    
+    .form-group i {
+      position: absolute;
+      top: 50%;
+      left: 18px;
+      transform: translateY(-50%);
+      color: #3498db;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 16px 20px 16px 55px;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: all 0.3s;
+      background: #fff;
+      color: #333;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .form-group input::placeholder {
+      color: #999;
+    }
+    
+    .form-group input:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+    }
+    
+    .form-group input:focus + i {
+      color: #2c3e50;
+      animation: iconPulse 1s ease;
+    }
+    
+    @keyframes iconPulse {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50%     { transform: translateY(-50%) scale(1.2); }
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #3498db, #2c3e50);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      margin-top: 20px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .btn:hover {
+      background: linear-gradient(135deg, #2980b9, #1a252f);
+      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+      transform: translateY(-3px);
+    }
+    
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    .btn:hover::after {
+      left: 100%;
+    }
+    
+    .security-note {
+      text-align: center;
+      margin-top: 25px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .footer {
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.85rem;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .logo span {
+      font-size: 2.5rem;
+      color: #3498db;
+      background: #f8f9fa;
+      width: 80px;
+      height: 80px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .form-note {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #7f8c8d;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo">
+      <span><i class="fas fa-user-tie"></i></span>
+    </div>
+    <h1>Register New Member</h1>
+    
+    <p class="form-note">Please provide complete and accurate information for registration</p>
+    
+    <form action="Register_Member" method="post">
+      <div class="form-group">
+        <i class="fas fa-id-badge"></i>
+        <input type="text" name="contact_id" placeholder="Contact ID" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-user"></i>
+        <input type="text" name="name" placeholder="Full Name" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" name="contact" placeholder="Primary Contact Number" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-map-marker-alt"></i>
+        <input type="text" name="address" placeholder="Full Address" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="email" placeholder="Email Address" required />
+      </div>
+      
+      <button type="submit" class="btn">
+        <i class="fas fa-user-plus"></i> Register Member
+      </button>
+      
+      <div class="security-note">
+        <i class="fas fa-lock"></i>
+        <span>Your information is securely encrypted</span>
+      </div>
+      
+      <div class="footer">
+        <p>Corporate Membership System &copy; 2023</p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Add animation to form inputs on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const formGroups = document.querySelectorAll('.form-group');
+      formGroups.forEach((group, index) => {
+        group.style.animationDelay = `${index * 0.1}s`;
+      });
+      
+      // Add focus effect to inputs
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.parentElement.style.transform = 'scale(1.02)';
+        });
+        
+        input.addEventListener('blur', function() {
+          this.parentElement.style.transform = 'scale(1)';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

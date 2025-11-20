@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating particles background */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 199, 255, 0.1);
+      box-shadow: 0 0 10px rgba(0, 199, 255, 0.2);
+      animation: float 15s infinite linear;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .login-box {
+      width: 380px;
+      background: rgba(25, 25, 40, 0.8);
+      padding: 40px 35px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      animation: slideIn 1s ease forwards;
+      opacity: 0;
+      transform: translateY(50px);
+      text-align: center;
+      z-index: 10;
+      position: relative;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 50px;
+      color: #00c6ff;
+      margin-bottom: 25px;
+      animation: pulse 3s infinite;
+      position: relative;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(0, 198, 255, 0.1);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      animation: ripple 3s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        text-shadow: 0 0 5px rgba(0, 198, 255, 0.5);
+      }
+      50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px rgba(0, 198, 255, 0.8);
+      }
+      100% {
+        transform: scale(1);
+        text-shadow: 0 0 5px rgba(0, 198, 255, 0.5);
+      }
+    }
+
+    @keyframes ripple {
+      0% {
+        width: 80px;
+        height: 80px;
+        opacity: 0.5;
+      }
+      100% {
+        width: 150px;
+        height: 150px;
+        opacity: 0;
+      }
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: #e6e6ff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 14px 14px 45px;
+      background: rgba(20, 20, 35, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      color: #f0f0ff;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    input::placeholder {
+      color: #aaaacc;
+    }
+
+    input:focus {
+      border-color: #00c6ff;
+      outline: none;
+      box-shadow: 0 0 15px rgba(0, 198, 255, 0.3);
+      background: rgba(15, 15, 30, 0.8);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaaacc;
+      transition: color 0.3s ease;
+    }
+
+    input:focus + .input-icon {
+      color: #00c6ff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      margin-top: 15px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #00b3ff, #0066ff);
+      box-shadow: 0 8px 20px rgba(0, 114, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    button:hover::after {
+      left: 100%;
+    }
+
+    .forgot-link {
+      display: block;
+      margin-top: 20px;
+      color: #aaaacc;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .forgot-link:hover {
+      color: #00c6ff;
+    }
+
+    .footer-text {
+      margin-top: 25px;
+      color: #777799;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .security-tip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15px;
+      color: #4caf50;
+      font-size: 13px;
+    }
+
+    .security-tip i {
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div class="particles" id="particles-container"></div>
+
+  <div class="login-box">
+    <div class="logo">
+      <i class="fas fa-user-shield"></i>
+    </div>
+    <h2>Admin Login</h2>
+    <form action="Admin_Login" method="post">
+      <div class="input-group">
+        <input type="email" name="ademail" placeholder="Admin Email" required />
+        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+      </div>
+      <div class="input-group">
+        <input type="password" name="adpassword" placeholder="Password" required />
+        <span class="input-icon"><i class="fas fa-lock"></i></span>
+      </div>
+      <button type="submit">Login</button>
+      <a href="#" class="forgot-link">Forgot Password?</a>
+      <div class="security-tip">
+        <i class="fas fa-shield-alt"></i>
+        <span>Ensure you're on a secure connection</span>
+      </div>
+      <p class="footer-text">© 2023 Admin Portal. All rights reserved.<br>Unauthorized access is prohibited.</p>
+    </form>
+  </div>
+
+  <script>
+    // Generate floating particles for background
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('particles-container');
+      const particleCount = 15;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size and position
+        const size = Math.random() * 30 + 10;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const delay = Math.random() * 10;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        particle.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>

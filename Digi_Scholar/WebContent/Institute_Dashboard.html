@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lender Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #2c3e50, #4a6491);
+      min-height: 100vh;
+      padding: 20px;
+      color: #fff;
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    /* Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo i {
+      font-size: 2.5rem;
+      color: #3498db;
+      background: rgba(255,255,255,0.1);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    
+    .logo h1 {
+      font-weight: 600;
+      font-size: 1.8rem;
+    }
+    
+    .logo span {
+      color: #3498db;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .user-pic {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #3498db, #2c3e50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    
+    .stats-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stats-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      color: #bdc3c7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .stats-card .value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #3498db, #2ecc71);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Main Content */
+    .content-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    
+    @media (max-width: 900px) {
+      .content-section {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Add Tool Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #bdc3c7;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 14px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn {
+      padding: 14px 25px;
+      background: linear-gradient(90deg, #3498db, #2980b9);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    .btn i {
+      font-size: 1.1rem;
+    }
+    
+    /* Tool Requests Table */
+    .requests-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .requests-table th {
+      text-align: left;
+      padding: 15px;
+      background: rgba(0,0,0,0.2);
+      color: #3498db;
+      font-weight: 600;
+    }
+    
+    .requests-table td {
+      padding: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .status-pending {
+      background: rgba(241, 196, 15, 0.2);
+      color: #f1c40f;
+    }
+    
+    .status-approved {
+      background: rgba(46, 204, 113, 0.2);
+      color: #2ecc71;
+    }
+    
+    .status-rejected {
+      background: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+    }
+    
+    .action-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .action-btn:hover {
+      background: rgba(52, 152, 219, 0.5);
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 20px;
+    }
+    
+    /* Tool Status */
+    .tool-status {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .status-item {
+      flex: 1;
+      text-align: center;
+      padding: 15px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+    
+    .status-item .count {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .status-item .label {
+      font-size: 0.9rem;
+      color: #bdc3c7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-tools"></i>
+        <h1>Lender<span>Dashboard</span></h1>
+      </div>
+      <div class="user-info">
+        <div class="user-pic">
+          <i class="fas fa-user"></i>
+        </div>
+        <div>
+          <div class="user-name">John Robertson</div>
+          <div class="user-role">Premium Lender</div>
+        </div>
+      </div>
+    </header>
+    
+    <div class="dashboard-grid">
+      <div class="stats-card">
+        <h3><i class="fas fa-toolbox"></i> Total Tools</h3>
+        <div class="value">24</div>
+      </div>
+      <div class="stats-card">
+        <h3><i class="fas fa-handshake"></i> Active Loans</h3>
+        <div class="value">16</div>
+      </div>
+      <div class="stats-card">
+        <h3><i class="fas fa-star"></i> Lender Rating</h3>
+        <div class="value">4.8/5</div>
+      </div>
+      <div class="stats-card">
+        <h3><i class="fas fa-calendar-check"></i> This Month</h3>
+        <div class="value">8 Loans</div>
+      </div>
+    </div>
+    
+    <div class="tool-status">
+      <div class="status-item">
+        <div class="count">18</div>
+        <div class="label">Available</div>
+      </div>
+      <div class="status-item">
+        <div class="count">5</div>
+        <div class="label">In Use</div>
+      </div>
+      <div class="status-item">
+        <div class="count">1</div>
+        <div class="label">Under Repair</div>
+      </div>
+    </div>
+    
+    <div class="content-section">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-plus-circle"></i> Add New Tool</h2>
+        </div>
+        
+        <form id="addToolForm">
+          <div class="form-group">
+            <label for="toolName">Tool Name</label>
+            <input type="text" id="toolName" class="form-control" placeholder="e.g. Power Drill, Circular Saw" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="toolCondition">Condition</label>
+            <select id="toolCondition" class="form-control" required>
+              <option value="">Select Condition</option>
+              <option value="new">Brand New</option>
+              <option value="excellent">Excellent</option>
+              <option value="good">Good</option>
+              <option value="fair">Fair</option>
+              <option value="needs_repair">Needs Repair</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Availability</label>
+            <div style="display: flex; gap: 15px; margin-top: 10px;">
+              <label style="display: flex; align-items: center; gap: 5px;">
+                <input type="radio" name="availability" value="available" checked>
+                Available
+              </label>
+              <label style="display: flex; align-items: center; gap: 5px;">
+                <input type="radio" name="availability" value="unavailable">
+                Unavailable
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="toolDescription">Description (Optional)</label>
+            <textarea id="toolDescription" class="form-control" rows="3" placeholder="Add any details about the tool..."></textarea>
+          </div>
+          
+          <button type="submit" class="btn">
+            <i class="fas fa-save"></i> Add Tool to Inventory
+          </button>
+        </form>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-clipboard-list"></i> Tool Requests</h2>
+          <div class="filter">
+            <select class="form-control" style="width: auto;">
+              <option>All Requests</option>
+              <option>Pending</option>
+              <option>Approved</option>
+              <option>Rejected</option>
+            </select>
+          </div>
+        </div>
+        
+        <div style="overflow-x: auto;">
+          <table class="requests-table">
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Requested By</th>
+                <th>Date</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Power Drill</td>
+                <td>Michael Chen</td>
+                <td>Oct 12, 2023</td>
+                <td>3 days</td>
+                <td><span class="status-badge status-approved">Approved</span></td>
+                <td>
+                  <button class="action-btn"><i class="fas fa-eye"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>Circular Saw</td>
+                <td>Sarah Johnson</td>
+                <td>Oct 15, 2023</td>
+                <td>2 days</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>
+                  <button class="action-btn"><i class="fas fa-check"></i></button>
+                  <button class="action-btn"><i class="fas fa-times"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>Air Compressor</td>
+                <td>David Wilson</td>
+                <td>Oct 16, 2023</td>
+                <td>7 days</td>
+                <td><span class="status-badge status-rejected">Rejected</span></td>
+                <td>
+                  <button class="action-btn"><i class="fas fa-eye"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>Pressure Washer</td>
+                <td>Emily Rodriguez</td>
+                <td>Oct 18, 2023</td>
+                <td>1 day</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>
+                  <button class="action-btn"><i class="fas fa-check"></i></button>
+                  <button class="action-btn"><i class="fas fa-times"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>Tile Cutter</td>
+                <td>Robert Kim</td>
+                <td>Oct 19, 2023</td>
+                <td>4 days</td>
+                <td><span class="status-badge status-approved">Approved</span></td>
+                <td>
+                  <button class="action-btn"><i class="fas fa-eye"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>Lender Dashboard &copy; 2023 | All rights reserved</p>
+      <p><i class="fas fa-shield-alt"></i> Secure Lender Management System</p>
+    </footer>
+  </div>
+
+  <script>
+    // Form submission handler
+    document.getElementById('addToolForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const toolName = document.getElementById('toolName').value;
+      const toolCondition = document.getElementById('toolCondition').value;
+      const availability = document.querySelector('input[name="availability"]:checked').value;
+      
+      // Show success message
+      alert(`"${toolName}" has been added to your inventory successfully!`);
+      
+      // Reset form
+      this.reset();
+    });
+    
+    // Action button handlers
+    document.querySelectorAll('.action-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const row = this.closest('tr');
+        const tool = row.cells[0].textContent;
+        const borrower = row.cells[1].textContent;
+        
+        if (this.querySelector('.fa-check')) {
+          row.cells[4].innerHTML = '<span class="status-badge status-approved">Approved</span>';
+          alert(`Request for "${tool}" by ${borrower} has been approved!`);
+        } else if (this.querySelector('.fa-times')) {
+          row.cells[4].innerHTML = '<span class="status-badge status-rejected">Rejected</span>';
+          alert(`Request for "${tool}" by ${borrower} has been rejected.`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
